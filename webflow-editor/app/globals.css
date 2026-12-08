@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-link: var(--link);
+  --color-motion: var(--motion);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #1a1a1a;
+  --foreground: #e6e6e6;
+  --card: #2a2a2a;
+  --card-foreground: #e6e6e6;
+  --popover: #2a2a2a;
+  --popover-foreground: #e6e6e6;
+  --primary: #146ef5;
+  --primary-foreground: #ffffff;
+  --secondary: #383838;
+  --secondary-foreground: #e6e6e6;
+  --muted: #383838;
+  --muted-foreground: #ababab;
+  --accent: #454545;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8a7a;
+  --border: #404040;
+  --input: #1f1f1f;
+  --ring: #146ef5;
+  --link: #8ab9ff;
+  /* Everything animation-related: live toggle, timeline, drop indicators. */
+  --motion: #3ddc97;
+  --radius: 0.375rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Animated element icons: parts animate in while their tile is hovered or focused. */
+.ga {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ga-left {
+  transform-origin: left center;
+}
+.ga-bottom {
+  transform-origin: center bottom;
+}
+.ga-draw {
+  stroke-dasharray: var(--len, 40);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .el-tile:is(:hover, :focus-visible) .ga-rise {
+    animation: ga-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-drop {
+    animation: ga-drop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-slide {
+    animation: ga-slide 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-grow-x {
+    animation: ga-grow-x 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-grow-y {
+    animation: ga-grow-y 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-pop {
+    animation: ga-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s) both;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-draw {
+    animation: ga-draw 0.7s ease-out var(--d, 0s) both;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-press {
+    animation: ga-press 0.5s ease-in-out var(--d, 0s);
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-blink {
+    animation: ga-blink 0.9s steps(1) infinite;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-shift {
+    animation: ga-shift 1.6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+  .el-tile:is(:hover, :focus-visible) .ga-bounce {
+    animation: ga-bounce 0.7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ga-rise {
+  from {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+}
+@keyframes ga-drop {
+  from {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+}
+@keyframes ga-slide {
+  from {
+    transform: translateX(-6px);
+    opacity: 0;
+  }
+}
+@keyframes ga-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes ga-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes ga-pop {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes ga-draw {
+  from {
+    stroke-dashoffset: var(--len, 40);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ga-press {
+  40% {
+    transform: scale(0.86);
+  }
+}
+@keyframes ga-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes ga-shift {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  80%,
+  100% {
+    transform: translateX(-22px);
+  }
+}
+@keyframes ga-bounce {
+  to {
+    transform: translateY(-5px);
+  }
+}
